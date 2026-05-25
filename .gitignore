@@ -1,0 +1,36 @@
+# Local runtime files
+settings.ini
+prompt-buffer.md
+*.log
+*.tmp
+*.bak
+*.exe
+*.exe.bak-*
+nul
+
+# Local/editor state
+.claude/
+.vscode/
+.idea/
+.tools/
+_archive/
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Build outputs and dependency folders
+dist/
+build/
+out/
+node_modules/
+venv/
+.venv/
+__pycache__/
+.svelte-kit/
+target/
+
+# OS
+.DS_Store
+Thumbs.db

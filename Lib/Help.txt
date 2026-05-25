@@ -1,0 +1,112 @@
+DESIGNOPS HELP
+
+DesignOps is an AutoHotkey v2 assistant for UI/UX workflows on Windows.
+
+GLOBAL CONTROL
+
+CapsLock
+  Toggle DesignOps active/inactive.
+
+AI AND PROMPTS
+
+F15
+  Open AI prompt menu.
+
+F17
+  Open Agent prompt menu.
+
+F18
+  Open Skill prompt menu.
+
+Prompt Composer
+  Available from the tray menu and from Agent/Skill menus.
+  Lets you choose role, task, output format, constraint, intelligence level,
+  add extra task context, preview the result, insert the template, or generate
+  a full prompt through the configured AI provider.
+
+Prompt Buffer
+
+F19
+  Save selected text into prompt-buffer.md.
+
+Shift+F19
+  Open Prompt Buffer menu.
+
+The buffer is useful when an idea for the next prompt appears while another AI
+task is still running. Each saved item includes date, active app, window title,
+and the selected text.
+
+TEXT TOOLS
+
+F16
+  Open text snippets menu.
+
+Shift+Alt+C
+  Cycle selected text case: lower -> Title -> UPPER.
+
+TYPOGRAPHY
+
+Alt+-
+  Em dash.
+
+Alt+Shift+-
+  Minus sign.
+
+Alt+.
+  Ellipsis.
+
+Alt+Space
+  Non-breaking space.
+
+Ctrl+Alt+Space
+  Thin space.
+
+Alt+X
+  Multiplication sign.
+
+Alt+R
+  Ruble sign.
+
+Alt+[
+  Left guillemet.
+
+Alt+]
+  Right guillemet.
+
+FIGMA
+
+Win+F
+  Convert selected figma.com URL into a figma:// deep link and open it in the
+  desktop app.
+
+Figma Plugin menu
+  Configured in Settings -> Figma Plugins.
+
+SETTINGS
+
+Open settings from the tray menu. You can configure:
+
+- AI providers and active provider
+- prompt library
+- agent prompt menu items
+- skill prompt menu items
+- app context rules
+- snippets
+- Figma plugins
+- app launcher hotkeys
+- DesignOps hotkeys
+
+FILES
+
+data.json
+  Public prompt database: prompts, agents, skills, snippets, prompt blocks,
+  recipes, apps, and context rules.
+
+settings.ini
+  Local machine settings and secrets. Do not commit this file.
+
+settings.example.ini
+  Public-safe settings template.
+
+prompt-buffer.md
+  Local prompt buffer. Ignored by git.
