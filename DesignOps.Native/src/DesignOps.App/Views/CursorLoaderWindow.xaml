@@ -1,0 +1,22 @@
+<Window x:Class="DesignOps.App.Views.CursorLoaderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        mc:Ignorable="d"
+        Title="CursorLoader"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="#88000000"
+        Topmost="True"
+        SizeToContent="WidthAndHeight"
+        ShowInTaskbar="False">
+    <Border Background="Transparent" CornerRadius="8" Padding="12,8">
+        <StackPanel Orientation="Horizontal">
+            <ui:ProgressRing x:Name="LoaderRing" Width="16" Height="16" IsIndeterminate="True" Margin="0,0,8,0" Foreground="White" />
+            <ui:SymbolIcon x:Name="SuccessIcon" Symbol="Checkmark24" FontSize="16" Foreground="#4CAF50" Margin="0,0,8,0" Visibility="Collapsed" />
+            <TextBlock x:Name="MessageText" Foreground="White" VerticalAlignment="Center" FontSize="14" FontWeight="Medium" />
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DesignOps.Core\DesignOps.Core.csproj" />
+    <ProjectReference Include="..\DesignOps.Infrastructure\DesignOps.Infrastructure.csproj" />
+    <ProjectReference Include="..\DesignOps.Windows\DesignOps.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Commands\**;Workflows\**;ViewModels\**;Models\**;Views\**;Services\OverlayService.cs;Services\CommandRegistry.cs" />
+    <Page Remove="Views\**" />
+  </ItemGroup>
+  <PropertyGroup>
+    <Version>0.1.0-preview.1</Version>
+    <InformationalVersion>0.1.0-preview.1</InformationalVersion>
+    <Product>DesignOps Native Preview</Product>
+    <Description>Offline typography preview for Windows designers</Description>
+    <Copyright>Copyright 2026 UIXRay</Copyright>
+  </PropertyGroup>
+</Project>

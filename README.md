@@ -1,100 +1,37 @@
 # DesignOps
 
-DesignOps is a Windows AutoHotkey v2 assistant for UI/UX work. It provides global hotkeys for text processing, prompt menus, prompt composition, prompt buffering, app-aware AI instructions, snippets, typography shortcuts, and Figma plugin launch helpers.
+Бесплатная Windows-утилита для дизайнеров. Текущая Native-версия помогает подготовить обычный текст к макету: офлайн-типографика, сравнение исходника и результата, явное копирование.
 
-## Features
+**[Скачать Windows preview 0.1.0-preview.1](https://github.com/uixray/DesignOps/releases/tag/v0.1.0-preview.1)** · [Инструкция](DesignOps.Native/README.md) · [Полный roadmap](docs/ROADMAP.md)
 
-- AI prompt menu on `F15` with provider routing and context-aware instructions.
-- Agent and skill prompt menus on `F17` and `F18`.
-- Prompt Composer with live preview, reusable prompt blocks, recipes, and model intelligence level.
-- Prompt Buffer for saving selected text while another AI task is running.
-- Text snippets menu.
-- Smart typography hotkeys.
-- Context rules for apps such as Codex, Cursor, Claude, Antigravity, Figma, Obsidian, VS Code, and Telegram.
-- Multi-provider AI profiles for OpenAI-compatible APIs, LM Studio, YandexGPT, Claude, and similar endpoints.
-- Figma deep-link helper and plugin launcher.
+## Сейчас в Native preview
 
-## Requirements
+- Русский и английский профили типографики.
+- Сохранение URL, email, выделенного обратными кавычками кода и распознанных технических фрагментов.
+- Предпросмотр перед копированием; при изменении текста результат нужно обработать заново.
+- Настройки, tray и переназначаемый основной хоткей.
+- Автономный ZIP Windows 11 x64 со своей .NET-средой: Python, AutoHotkey, SDK и API-ключи для него не нужны.
 
-- Windows 10/11.
-- AutoHotkey v2.
-- Optional: Ahk2Exe for building `DesignOps.exe`.
-- Optional: local or remote AI API endpoint compatible with the configured provider.
+Распакуйте весь ZIP и запустите **DesignOps.App.exe**. Не запускайте EXE прямо из архива.
 
-## Quick Start
+Это **неподписанная предварительная сборка**. 64 unit-теста и изолированная проверка WPF выполнены; реальная матрица clipboard/hotkey/tray, clean Windows и поддерживаемых приложений ещё не завершена. [Что проверено и что остаётся](docs/PREVIEW-VALIDATION.md).
 
-1. Install AutoHotkey v2.
-2. Copy `settings.example.ini` to `settings.ini`.
-3. Edit `settings.ini` and configure your AI provider.
-4. Run `DesignOps.ahk`.
+## Что дальше
 
-```powershell
-& "C:\Design Program\AutoHotkey\v2\AutoHotkey64.exe" .\DesignOps.ahk
-```
+[Roadmap](docs/ROADMAP.md) содержит 54 группы возможностей и этапы: полная типографика/символы, сниппеты и Composer, модули/ссылки, AI/перевод, диктовка, поиск/интеграции, OCR/TTS, архив расшифровок, генерация изображений/видео, темы и дополнительные платформы.
 
-## Build EXE
+Перечисленные будущие функции не входят автоматически в текущий Native preview. Сначала — надёжное offline Windows-ядро и пользовательский пилот. [Сценарий пилота](docs/PILOT.md).
 
-```powershell
-& "C:\Design Program\AutoHotkey\Compiler\Ahk2Exe.exe" `
-  /in ".\DesignOps.ahk" `
-  /out ".\DesignOps.exe" `
-  /base "C:\Design Program\AutoHotkey\v2\AutoHotkey64.exe" `
-  /icon ".\Logo Color.ico" `
-  /mpress 0
-```
+## Исходники
 
-The compiled EXE still uses an installed AutoHotkey v2 runtime to run the isolated AI worker script.
+- **DesignOps.Native/** — активный WPF/.NET 10 путь.
+- **DesignOps.ahk, Lib/** — исходная AutoHotkey-версия; её возможности и зависимости отличаются от Native. [Legacy-инструкция](docs/LEGACY-AHK.md).
+- **docs/** — публичный roadmap, ограничения и сценарий проверки.
 
-## Default Hotkeys
+Сборка Native описана в [README разработчика](DesignOps.Native/README.md#разработка). Приватные конфигурации, ключи и пользовательские библиотеки не поставляются.
 
-| Hotkey | Action |
-|---|---|
-| `CapsLock` | Toggle DesignOps on/off |
-| `F15` | AI prompt menu |
-| `F16` | Text snippets |
-| `F17` | Agent prompt menu |
-| `F18` | Skill prompt menu |
-| `F19` | Save selected text to Prompt Buffer |
-| `Shift+F19` | Open Prompt Buffer menu |
-| `Shift+Alt+C` | Change selected text case |
-| `Win+F` | Open selected Figma link in desktop app |
-| `Alt+-` | Em dash |
-| `Alt+.` | Ellipsis |
-| `Alt+Space` | Non-breaking space |
-| `Ctrl+Alt+Space` | Thin space |
+## Обратная связь
 
-Hotkeys can be changed in the settings window.
+[Создать issue](https://github.com/uixray/DesignOps/issues/new): версия, Windows, приложение, шаги, ожидаемый и фактический результат. Используйте вымышленные тексты; не прикладывайте клиентские файлы, ключи или полное содержимое буфера.
 
-## Data Files
-
-- `data.json` stores prompts, snippets, agents, skills, prompt blocks, recipes, app context rules, app launchers, and Figma plugin commands.
-- Agents and skills can be edited from Settings -> Agents and Settings -> Skills.
-- `settings.ini` stores local provider settings and hotkeys. It is intentionally ignored by git because it can contain API keys.
-- `settings.example.ini` is the public-safe template.
-- `prompt-buffer.md` is local scratch storage and is ignored by git.
-
-## Repository Layout
-
-```text
-DesignOps.ahk          Main entry point and tray setup
-Lib/AI_Runner.ahk      Isolated AI HTTP worker
-Lib/Config.ahk         INI/JSON config loading and saving
-Lib/Runtime.ahk        Hotkeys, menus, AI orchestration, prompt buffer
-Lib/GUI.ahk            Settings window
-Lib/JSON.ahk           JSON parser/stringifier
-Lib/Help.txt           In-app help text
-data.json              Public prompt/content database
-settings.example.ini   Public-safe settings template
-```
-
-## Publishing Notes
-
-Do not commit:
-
-- `settings.ini`
-- `DesignOps.exe`
-- logs
-- `_archive/`
-- `prompt-buffer.md`
-
-Create releases from a clean commit and attach the compiled EXE as a GitHub Release asset if needed.
+Лицензия исходников — [MIT](LICENSE). .NET licenses/notices приложены к ZIP.

@@ -1,0 +1,17 @@
+<Window x:Class="DesignOps.App.Views.ToastOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="ToastOverlayWindow"
+        WindowState="Maximized"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        IsHitTestVisible="False"
+        Focusable="False">
+    <Grid>
+        <ui:SnackbarPresenter x:Name="RootSnackbarPresenter" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="16,16,16,64"/>
+    </Grid>
+</Window>

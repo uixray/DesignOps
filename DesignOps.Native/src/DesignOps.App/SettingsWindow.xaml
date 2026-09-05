@@ -1,0 +1,28 @@
+<Window x:Class="DesignOps.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="DesignOps — настройки" Width="540" Height="460" MinWidth="480" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <Grid Margin="28">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Настройки" FontSize="26" FontWeight="SemiBold" />
+            <TextBlock Text="Открытие окна и профиль по умолчанию." Margin="0,6,0,24" Foreground="{StaticResource MutedInk}" />
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+            <Label Content="Горячая клавиша" Target="{Binding ElementName=HotkeyInput}" Padding="0,0,0,7" FontWeight="SemiBold" />
+            <TextBox x:Name="HotkeyInput" IsReadOnly="True" PreviewKeyDown="Hotkey_KeyDown" AutomationProperties.Name="Горячая клавиша открытия окна" />
+            <TextBlock Text="Нажмите сочетание с Ctrl или Alt и буквой, цифрой, пробелом или F1–F11." FontSize="12" Foreground="{StaticResource MutedInk}" TextWrapping="Wrap" Margin="0,6,0,22" />
+            <Label Content="Профиль по умолчанию" Target="{Binding ElementName=DefaultProfile}" Padding="0,0,0,7" FontWeight="SemiBold" />
+            <ComboBox x:Name="DefaultProfile" AutomationProperties.Name="Профиль по умолчанию">
+                <ComboBoxItem Content="Русский" /><ComboBoxItem Content="English" />
+            </ComboBox>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="#735011" Margin="0,16,0,0" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button x:Name="CancelButton" Content="Отмена" Click="Cancel_Click" IsCancel="True" Margin="0,0,10,0" />
+            <Button x:Name="SaveButton" Content="Сохранить" Style="{StaticResource PrimaryButton}" Click="Save_Click" IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</Window>
