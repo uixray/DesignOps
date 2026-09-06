@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.log
+requirements.local-lock.txt
+cloudapi/
+generated/

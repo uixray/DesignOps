@@ -22,5 +22,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\src\DesignOps.App\Services\SettingsCoordinator.cs" Link="SettingsCoordinator.cs" />
+    <Compile Include="..\..\src\DesignOps.App\Services\VoiceBridge.cs" Link="VoiceBridge.cs" />
+    <Compile Include="..\..\src\DesignOps.App\Services\RuntimePreferences.cs" Link="RuntimePreferences.cs" />
+    <Compile Include="..\..\src\DesignOps.App\Assistant\AssistantHost.cs" Link="AssistantHost.cs" />
+    <Compile Include="..\..\src\DesignOps.Windows\Services\GestureParser.cs" Link="GestureParser.cs" />
+    <Compile Include="..\..\src\DesignOps.Windows\Services\PushToTalkKeyState.cs" Link="PushToTalkKeyState.cs" />
+    <Compile Include="..\..\src\DesignOps.Windows\Services\WindowsSecretStore.cs" Link="WindowsSecretStore.cs" />
+    <Compile Include="..\..\src\DesignOps.App\Services\PreferencesNotification.cs" Link="PreferencesNotification.cs" />
   </ItemGroup>
 </Project>

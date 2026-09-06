@@ -57,6 +57,7 @@ internal static class SmokeRunner
                 WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000
             };
             window.SetRuntimeStatus(HotkeyLabel.Format(firstLoad.Settings.PrimaryHotkey), false, true, null);
+            await window.InitializeCommandCenterAsync(new SmokeAssistantHost(), Path.Combine(output, "smoke-user-data"));
             window.Show();
             await dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             window.LoadExampleAndTransform();
@@ -71,6 +72,15 @@ internal static class SmokeRunner
             var previewPath = Path.Combine(output, "typography-preview.png");
             RenderContent(window, previewPath);
             report["previewPng"] = previewPath;
+            var scenarios = await window.RunCommandCenterSmokeAsync(output);
+            report["commandCenterScenarios"] = scenarios;
+            if (scenarios.Values.Any(passed => !passed)) throw new InvalidOperationException("Command center scenario failed.");
+            foreach (var section in new[] { "home", "assistant", "symbols", "snippets", "prompts", "composer", "buffer", "launchers", "voice", "settings", "help" })
+            {
+                window.NavigateSection(section);
+                await dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+                RenderContent(window, Path.Combine(output, $"{section}-preview.png"));
+            }
 
             var coordinator = new SettingsCoordinator(store, new ForbiddenSmokeHotkeys(), reloaded, () => { });
             settingsWindow = new SettingsWindow(coordinator)

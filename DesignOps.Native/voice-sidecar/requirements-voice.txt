@@ -1,0 +1,9 @@
+# Preserved lower bounds from legacy requirements-voice.txt; not a resolved lockfile.
+# grpcio-tools is retained for the official protobuf-generation fallback.
+python-dotenv>=1.0.1
+pyaudiowpatch>=0.2.12
+grpcio>=1.64.0
+grpcio-tools>=1.64.0
+protobuf>=5.27.0
+yandexcloud>=0.340.0
+websockets>=12.0

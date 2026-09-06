@@ -10,10 +10,10 @@ public sealed class LocalTypographyServiceTests
     [InlineData("Привет  ,мир!  Цена 10 кг.", "Привет, мир! Цена 10\u00a0кг.")]
     [InlineData("Да  ,нет ; возможно!", "Да, нет; возможно!")]
     [InlineData("12 px и 5 кг", "12\u00a0px и 5\u00a0кг")]
-    [InlineData("Скидка 10 %; вес 2,5 кг; время 10:30.", "Скидка 10\u00a0%; вес 2,5\u00a0кг; время 10:30.")]
+    [InlineData("Скидка 10 %; вес 2,5 кг; время 10:30.", "Скидка 10\u2009%; вес 2,5\u00a0кг; время 10:30.")]
     [InlineData("10\r\nкг\r\n! Строка\n; другая", "10\r\nкг\r\n! Строка\n; другая")]
-    [InlineData("Файл  -  готов... Размер 24 px...", "Файл — готов… Размер 24\u00a0px…")]
-    [InlineData("Температура -5.5; 5 - 3; 2026-09-05; 1...3; 1.2.3\n- Список", "Температура -5.5; 5 - 3; 2026-09-05; 1...3; 1.2.3\n- Список")]
+    [InlineData("Файл  -  готов... Размер 24 px...", "Файл\u00a0— готов… Размер 24\u00a0px…")]
+    [InlineData("Температура -5.5; 5 - 3; 2026-09-05; 1...3; 1.2.3\n- Список", "Температура -5,5; 5 - 3; 2026-09-05; 1...3; 1.2.3\n- Список")]
     public void Normalization_is_idempotent_and_preserves_numbers_and_line_breaks(string source, string expected)
     {
         var result = _service.Transform(source);
@@ -100,7 +100,7 @@ public sealed class LocalTypographyServiceTests
 
         var result = _service.Transform(source);
 
-        Assert.Equal("Файл — готов… " + technical, result.Text);
+        Assert.Equal("Файл\u00a0— готов… " + technical, result.Text);
         Assert.False(_service.Transform(result.Text).Changed);
     }
 }

@@ -17,10 +17,10 @@
     <Page Remove="Views\**" />
   </ItemGroup>
   <PropertyGroup>
-    <Version>0.1.0-preview.1</Version>
-    <InformationalVersion>0.1.0-preview.1</InformationalVersion>
+    <Version>0.2.0-preview.1</Version>
+    <InformationalVersion>0.2.0-preview.1</InformationalVersion>
     <Product>DesignOps Native Preview</Product>
-    <Description>Offline typography preview for Windows designers</Description>
+    <Description>Designer assistant with text tools, prompt libraries, AI and optional voice for Windows</Description>
     <Copyright>Copyright 2026 UIXRay</Copyright>
   </PropertyGroup>
 </Project>
